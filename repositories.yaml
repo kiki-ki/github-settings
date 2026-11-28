@@ -1,0 +1,63 @@
+apiVersion: gh-infra/v1
+kind: RepositorySet
+metadata:
+  owner: kiki-ki
+defaults:
+  spec:
+    merge_strategy:
+      allow_merge_commit: false
+      allow_squash_merge: true
+      allow_rebase_merge: false
+      allow_auto_merge: true
+      auto_delete_head_branches: true
+      squash_merge_commit_title: PR_TITLE
+      squash_merge_commit_message: PR_BODY
+    security:
+      vulnerability_alerts: true
+      automated_security_fixes: false
+      secret_scanning: true
+      secret_scanning_push_protection: true
+    actions:
+      enabled: true
+      allowed_actions: all
+      workflow_permissions: read
+      can_approve_pull_requests: false
+    rulesets:
+      - name: main branch protection
+        target: branch
+        enforcement: active
+        conditions:
+          ref_name:
+            include:
+              - ~DEFAULT_BRANCH
+        rules:
+          pull_request:
+            required_approving_review_count: 0
+          required_status_checks:
+            strict_required_status_checks_policy: false
+            contexts:
+              - context: status-check
+                app: github-actions
+          non_fast_forward: true
+          deletion: true
+repositories:
+  - name: go-qo
+  - name: kikit
+  - name: renovate-config
+  - name: dotfiles
+  # No status-check job yet, so a required check would block every merge.
+  - name: homebrew-tap
+    spec:
+      rulesets: []
+  - name: chuchu
+    spec:
+      rulesets: []
+  - name: rura
+    spec:
+      rulesets: []
+  - name: kiki-ki
+    spec:
+      rulesets: []
+  - name: github-settings
+    spec:
+      rulesets: []
