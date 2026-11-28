@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+      - run: gh-infra plan -o markdown > plan.md
+        env:
+          GH_TOKEN: ${{ secrets.GH_INFRA_TOKEN }}
+      - if: ${{ !cancelled() }}
+        run: gh pr comment "$PR_NUMBER" --body-file plan.md --edit-last --create-if-none
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+
+  status-check:
+    if: always()
+    needs: [plan]
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          if [[ "$FAILED" == "true" ]]; then
+            echo "Checks failed"
+            exit 1
+          fi
+        env:
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}

@@ -1,0 +1,22 @@
+name: Drift
+
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+      # Exits 2 on drift, and GitHub emails about the failed run.
+      - run: gh-infra plan --detailed-exitcode
+        env:
+          GH_TOKEN: ${{ secrets.GH_INFRA_TOKEN }}
