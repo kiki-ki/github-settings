@@ -23,18 +23,14 @@ defaults:
       workflow_permissions: read
       can_approve_pull_requests: false
     rulesets:
-      - <<: &main-ruleset
-          name: main branch protection
-          target: branch
-          enforcement: active
-          conditions:
-            ref_name:
-              include:
-                - ~DEFAULT_BRANCH
+      - name: main branch protection
+        target: branch
+        enforcement: active
+        conditions:
+          ref_name:
+            include:
+              - ~DEFAULT_BRANCH
         rules:
-          <<: &history-rules
-            non_fast_forward: true
-            deletion: true
           pull_request:
             required_approving_review_count: 0
           required_status_checks:
@@ -42,6 +38,8 @@ defaults:
             contexts:
               - context: status-check
                 app: github-actions
+          non_fast_forward: true
+          deletion: true
 repositories:
   - name: github-settings
   - name: go-qo
@@ -55,9 +53,17 @@ repositories:
   # These take direct pushes (goreleaser in go-qo, profile edits) and have no CI.
   - name: homebrew-tap
     spec:
-      rulesets: &history-only
-        - <<: *main-ruleset
-          rules: *history-rules
+      rulesets: &allow-direct-push
+        - name: main branch protection
+          target: branch
+          enforcement: active
+          conditions:
+            ref_name:
+              include:
+                - ~DEFAULT_BRANCH
+          rules:
+            non_fast_forward: true
+            deletion: true
   - name: kiki-ki
     spec:
-      rulesets: *history-only
+      rulesets: *allow-direct-push
