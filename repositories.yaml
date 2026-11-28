@@ -41,6 +41,7 @@ defaults:
           non_fast_forward: true
           deletion: true
 repositories:
+  - name: github-settings
   - name: go-qo
   - name: kikit
   - name: renovate-config
@@ -56,8 +57,5 @@ repositories:
     spec:
       rulesets: []
   - name: kiki-ki
-    spec:
-      rulesets: []
-  - name: github-settings
     spec:
       rulesets: []
