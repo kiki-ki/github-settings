@@ -46,16 +46,24 @@ repositories:
   - name: kikit
   - name: renovate-config
   - name: dotfiles
-  # No status-check job yet, so a required check would block every merge.
+  - name: chuchu
+  - name: rura
+    reconcile:
+      rulesets: authoritative
+  # These take direct pushes (goreleaser in go-qo, profile edits) and have no CI.
   - name: homebrew-tap
     spec:
-      rulesets: []
-  - name: chuchu
-    spec:
-      rulesets: []
-  - name: rura
-    spec:
-      rulesets: []
+      rulesets: &history-only
+        - name: main branch protection
+          target: branch
+          enforcement: active
+          conditions:
+            ref_name:
+              include:
+                - ~DEFAULT_BRANCH
+          rules:
+            non_fast_forward: true
+            deletion: true
   - name: kiki-ki
     spec:
-      rulesets: []
+      rulesets: *history-only
