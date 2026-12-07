@@ -47,6 +47,7 @@ repositories:
   - name: renovate-config
   - name: dotfiles
   - name: chuchu
+  - name: actions
   - name: rura
     reconcile:
       rulesets: authoritative
