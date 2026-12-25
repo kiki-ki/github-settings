@@ -3,24 +3,24 @@
 lockfile_version = 2
 
 [[tools."aqua:babarot/gh-infra"]]
-version = "0.25.0"
+version = "0.26.0"
 backend = "aqua:babarot/gh-infra"
-specifiers = ["0.25.0"]
+specifiers = ["0.26.0"]
 
 [tools."aqua:babarot/gh-infra"."platforms.linux-arm64"]
-checksum = "sha256:6b0661e4ed03df1bfe7066283ef9b6af69455ad09eef01faf19a93990f1b7b3d"
+checksum = "sha256:ca8795d3a08eaf46eee49baf955c834b7995bc56f2a6d98661d1fabcdbcf4c31"
 checksum_source = "mise-versions"
-url = "https://github.com/babarot/gh-infra/releases/download/v0.25.0/gh-infra_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/babarot/gh-infra/releases/assets/910280515"
+url = "https://github.com/babarot/gh-infra/releases/download/v0.26.0/gh-infra_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/babarot/gh-infra/releases/assets/938086944"
 
 [tools."aqua:babarot/gh-infra"."platforms.linux-x64"]
-checksum = "sha256:6d54d503228815cfab75659183c4f6bed42ac7e8f626733e48d9fc7967d66817"
+checksum = "sha256:61fb597f5a126ae234f3a396bad983ec31c1f0ae1df57e322a5b497fba0de0af"
 checksum_source = "mise-versions"
-url = "https://github.com/babarot/gh-infra/releases/download/v0.25.0/gh-infra_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/babarot/gh-infra/releases/assets/910280541"
+url = "https://github.com/babarot/gh-infra/releases/download/v0.26.0/gh-infra_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/babarot/gh-infra/releases/assets/938086957"
 
 [tools."aqua:babarot/gh-infra"."platforms.macos-arm64"]
-checksum = "sha256:acd1b5f89ebb233f8cd83f402ac00c8b941b67464ff1085233e5d00be97b0220"
+checksum = "sha256:74e4e2ba20d5fe23fa268e6df539394457fa65947c1aa8408b74648d937abc69"
 checksum_source = "mise-versions"
-url = "https://github.com/babarot/gh-infra/releases/download/v0.25.0/gh-infra_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/babarot/gh-infra/releases/assets/910280451"
+url = "https://github.com/babarot/gh-infra/releases/download/v0.26.0/gh-infra_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/babarot/gh-infra/releases/assets/938087033"
