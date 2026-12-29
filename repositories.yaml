@@ -44,7 +44,16 @@ defaults:
 repositories:
   - name: github-settings
   - name: go-qo
+    spec:
+      # Set the release App's variable and secret in the GitHub UI.
+      environments: &release-from-main
+        - name: release
+          deployment_branch_policy:
+            custom_branch_policies:
+              - name: main
   - name: katanuki
+    spec:
+      environments: *release-from-main
   - name: kikit
   - name: renovate-config
   - name: dotfiles
