@@ -44,6 +44,7 @@ defaults:
 repositories:
   - name: github-settings
   - name: go-qo
+  - name: katanuki
   - name: kikit
   - name: renovate-config
   - name: dotfiles
