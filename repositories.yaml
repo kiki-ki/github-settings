@@ -63,7 +63,7 @@ repositories:
   - name: rura
     reconcile:
       rulesets: authoritative
-  # These take direct pushes (goreleaser in go-qo, profile edits) and have no CI.
+  # These take direct pushes: goreleaser in go-qo and katanuki, and profile edits.
   - name: homebrew-tap
     spec:
       rulesets: &allow-direct-push
@@ -77,6 +77,9 @@ repositories:
           rules:
             non_fast_forward: true
             deletion: true
+  - name: nur
+    spec:
+      rulesets: *allow-direct-push
   - name: kiki-ki
     spec:
       rulesets: *allow-direct-push
