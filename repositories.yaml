@@ -79,9 +79,6 @@ repositories:
             deletion: true
   - name: nur
     spec:
-      description: Nix packages for my command-line tools.
-      visibility: public
-      topics: [nix, nix-flake, nur]
       rulesets: *allow-direct-push
   - name: kiki-ki
     spec:
