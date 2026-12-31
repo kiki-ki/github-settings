@@ -54,6 +54,7 @@ repositories:
   - name: katanuki
     spec:
       environments: *release-from-main
+  - name: mecab-dict-slim
   - name: kikit
   - name: renovate-config
   - name: dotfiles
